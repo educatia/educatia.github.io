@@ -3,112 +3,165 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Educatia v1.1</title>
+  <title>Educatia v1.2</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    /* 1. Configuración general */
+    :root {
+      --fondo: #f5f7fb;
+      --texto: #243247;
+      --secundario: #53647a;
+      --borde: #dce3ec;
+      --acento: #2563eb;
+      --radio: 12px;
     }
 
+    * { box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
-      background-color: white;
+      margin: 0;
+      font-family: system-ui, Arial, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
+    }
+
+    /* 2. Estructura de la página */
+    .contenedor {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
     }
 
     h1 {
-      text-align: center;
-      font-size: 2.5rem;
       margin: 0;
-      padding-top: 2.5vh;
-      color: #333;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      color: var(--acento);
     }
 
-    .grid-wrapper {
-      flex-grow: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 0 20vw 2.5vh 20vw;
+    header p {
+      margin: 4px 0 0;
+      color: var(--secundario);
     }
 
-    .grid-container {
+    section { margin-bottom: 24px; }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    /* 3. Cuadrícula adaptable */
+    .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      gap: 15px;
-      width: 100%;
-      height: 100%;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+      gap: 10px;
     }
 
-    .game-cell {
-      background-color: #f5f5f5;
-      border: 2px dashed #ccc;
-      border-radius: 10px;
+    /* 4. Tarjetas de juegos y temas */
+    .tarjeta {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 3rem;
-      touch-action: manipulation;
-      transition: background-color 0.3s;
+      gap: 5px;
+      min-height: 100px;
+      padding: 12px 8px;
+      background: white;
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      color: inherit;
+      text-decoration: none;
+      text-align: center;
+      overflow-wrap: anywhere;
+      transition: background-color .15s, border-color .15s;
     }
 
-    .game-cell:hover {
-      background-color: #e0f7fa;
+    .tarjeta:hover,
+    .tarjeta:focus-visible {
+      background: #eff6ff;
+      border-color: var(--acento);
     }
 
-    .fixed-image {
-      position: fixed;
-      bottom: 10px;
-      right: 10px;
-      width: 150px;
+    .tarjeta:focus-visible {
+      outline: 2px solid var(--acento);
+      outline-offset: 3px;
+    }
+
+    .icono { font-size: 2rem; line-height: 1.2; }
+    .nombre { font-size: .95rem; font-weight: 600; }
+    .detalle { font-size: .75rem; color: var(--secundario); }
+
+    /* 5. Imagen de pie de página */
+    footer {
+      display: flex;
+      justify-content: flex-end;
+      padding: 8px 16px;
+    }
+
+    footer img {
+      display: block;
+      width: clamp(60px, 12vw, 130px);
+      max-width: 100%;
       height: auto;
-      z-index: 100;
-      opacity: 0.8;
-    }
-
-    @media (max-width: 768px) {
-      h1 {
-        font-size: 2rem;
-      }
-
-      .grid-container {
-        gap: 10px;
-      }
-
-      .game-cell {
-        font-size: 2.5rem;
-      }
-
-      .fixed-image {
-        width: 60px;
-      }
-    }
-    a {
-        text-decoration: none;
+      opacity: .8;
     }
   </style>
 </head>
 <body>
-  <h1>Juegos educativos</h1>
+  <main class="contenedor">
+    <header>
+      <h1>Educatia</h1>
+      <p>Aprende, juega y descubre</p>
+    </header>
 
-  <div class="grid-wrapper">
-    <div class="grid-container">
-      <a href="sintactico/"><div class="game-cell">🔤</div></a> <!-- Juego de palabras -->
-      <a href="tablas/"><div class="game-cell">✖️</div></a> <!-- Juego de multiplicaciones -->
-      <a href="diccionario/"><div class="game-cell">📖</div></a> <!-- Juego de Diccionario -->
-      <a href="diptongos/"><div class="game-cell">🧩</div></a>
-      <div class="game-cell"></div>
-      <div class="game-cell"></div>
-      <div class="game-cell"></div>
-      <div class="game-cell"></div>
-      <div class="game-cell"></div>
-    </div>
-  </div>
+    <!-- SECCIÓN DE JUEGOS -->
+    <section aria-labelledby="juegos">
+      <h2 id="juegos">🎮 Juegos educativos</h2>
+      <div class="grid">
+        <a class="tarjeta" href="sintactico/">
+          <span class="icono" aria-hidden="true">🔤</span>
+          <span class="nombre">Análisis sintáctico</span>
+        </a>
+        <a class="tarjeta" href="tablas/">
+          <span class="icono" aria-hidden="true">✖️</span>
+          <span class="nombre">Tablas de multiplicar</span>
+        </a>
+        <a class="tarjeta" href="diccionario/">
+          <span class="icono" aria-hidden="true">📖</span>
+          <span class="nombre">Diccionario</span>
+        </a>
+        <a class="tarjeta" href="diptongos/">
+          <span class="icono" aria-hidden="true">🧩</span>
+          <span class="nombre">Diptongos</span>
+        </a>
+      </div>
+    </section>
 
-  <img src="tirso-gw.jpeg" alt="tirso" class="fixed-image">
+    <!-- SECCIÓN DE TEMAS -->
+    <section aria-labelledby="temas">
+      <h2 id="temas">📚 Temas</h2>
+      <div class="grid">
+        <a class="tarjeta" href="temas/cuarto/2_cuidemos_la_naturaleza/">
+          <span class="icono" aria-hidden="true">🌳</span>
+          <span class="nombre">2. Cuidemos la Naturaleza</span>
+          <span class="detalle">4.º · Conocimiento del Medio</span>
+        </a>
+        <!-- Añadir aquí más tarjetas de temas -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img src="tirso-gw.jpeg" alt="Tirso">
+  </footer>
 </body>
 </html>
